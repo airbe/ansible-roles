@@ -1,0 +1,38 @@
+---
+
+fail2ban_packages:
+  - "fail2ban"
+  - "python3-systemd"
+  - "nftables"
+
+# Never ban these: localhost and the NetBird overlay (CGNAT range).
+fail2ban_ignoreip:
+  - "127.0.0.1/8"
+  - "::1"
+  - "100.64.0.0/10"
+
+fail2ban_backend: "systemd"
+fail2ban_banaction: "nftables-multiport"
+fail2ban_banaction_allports: "nftables-allports"
+
+fail2ban_bantime: "1h"
+fail2ban_findtime: "10m"
+fail2ban_maxretry: 5
+
+# Repeat offenders get exponentially longer bans, capped at fail2ban_bantime_maxtime.
+fail2ban_bantime_increment: true
+fail2ban_bantime_factor: 2
+fail2ban_bantime_maxtime: "1w"
+
+fail2ban_sshd_enabled: true
+fail2ban_sshd_port: "ssh"
+fail2ban_sshd_mode: "aggressive"
+
+# Extra jails, e.g.:
+# fail2ban_jails:
+#   - name: "recidive"
+#     options:
+#       enabled: "true"
+#       bantime: "1w"
+#       findtime: "1d"
+fail2ban_jails: []

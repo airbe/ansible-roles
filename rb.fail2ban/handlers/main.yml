@@ -1,0 +1,11 @@
+---
+# Handlers run in this order: the config is tested before fail2ban restarts.
+- name: "test-fail2ban-config"
+  command: "fail2ban-client --test"
+  changed_when: false
+
+- name: "restart-fail2ban"
+  systemd:
+    name: "fail2ban"
+    state: "restarted"
+  ignore_errors: "{{ ansible_check_mode }}"
