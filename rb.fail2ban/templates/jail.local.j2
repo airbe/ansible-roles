@@ -1,0 +1,25 @@
+# {{ ansible_managed }}
+
+[DEFAULT]
+ignoreip = {{ fail2ban_ignoreip | join(' ') }}
+backend = {{ fail2ban_backend }}
+banaction = {{ fail2ban_banaction }}
+banaction_allports = {{ fail2ban_banaction_allports }}
+bantime = {{ fail2ban_bantime }}
+findtime = {{ fail2ban_findtime }}
+maxretry = {{ fail2ban_maxretry }}
+bantime.increment = {{ fail2ban_bantime_increment | bool | lower }}
+bantime.factor = {{ fail2ban_bantime_factor }}
+bantime.maxtime = {{ fail2ban_bantime_maxtime }}
+
+[sshd]
+enabled = {{ fail2ban_sshd_enabled | bool | lower }}
+port = {{ fail2ban_sshd_port }}
+mode = {{ fail2ban_sshd_mode }}
+{% for jail in fail2ban_jails %}
+
+[{{ jail.name }}]
+{% for key, value in jail.options.items() %}
+{{ key }} = {{ value }}
+{% endfor %}
+{% endfor %}
